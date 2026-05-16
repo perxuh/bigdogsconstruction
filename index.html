@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Big Dogs Construction LLC | Local Contractor & Property Services</title>
+  <meta name="description" content="From roofing and remodeling to lawn care and snow removal, Big Dogs Construction LLC handles it all. Call (315) 921-0285 for a free estimate." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Barlow+Condensed:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            orange: {
+              400: '#fb923c',
+              500: '#f97316',
+              600: '#ea580c',
+            },
+            charcoal: {
+              800: '#1c1c1e',
+              900: '#111111',
+              950: '#0a0a0a',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            heading: ['Barlow Condensed', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; background: #111111; color: #e5e5e5; overflow-x: hidden; }
+
+    /* Reveal animation */
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.65s ease, transform 0.65s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+
+    /* Nav */
+    #navbar { transition: background 0.35s ease, box-shadow 0.35s ease; }
+    #navbar.scrolled { background: rgba(17,17,17,0.97) !important; box-shadow: 0 1px 0 rgba(255,255,255,0.06); }
+
+    /* Hero */
+    .hero-bg {
+      background-image: url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1800&q=85&auto=format&fit=crop');
+      background-size: cover;
+      background-position: center 30%;
+    }
+    .hero-overlay {
+      background: linear-gradient(160deg, rgba(10,10,10,0.82) 0%, rgba(17,17,17,0.70) 50%, rgba(10,10,10,0.88) 100%);
+    }
+    .orange-line {
+      display: block;
+      width: 52px;
+      height: 4px;
+      background: #f97316;
+      border-radius: 2px;
+    }
+
+    /* Stat card */
+    .stat-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.10);
+      backdrop-filter: blur(12px);
+      transition: border-color 0.25s, transform 0.25s;
+    }
+    .stat-card:hover { border-color: rgba(249,115,22,0.5); transform: translateY(-3px); }
+
+    /* Service card */
+    .service-card {
+      background: #1a1a1a;
+      border: 1px solid rgba(255,255,255,0.07);
+      transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+    .service-card::before {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 100%; height: 3px;
+      background: #f97316;
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s ease;
+    }
+    .service-card:hover::before { transform: scaleX(1); }
+    .service-card:hover {
+      border-color: rgba(249,115,22,0.25);
+      transform: translateY(-4px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+    }
+    .service-icon {
+      width: 52px; height: 52px;
+      background: rgba(249,115,22,0.12);
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      transition: background 0.25s;
+    }
+    .service-card:hover .service-icon { background: rgba(249,115,22,0.22); }
+
+    /* Gallery */
+    .gallery-item {
+      overflow: hidden;
+      border-radius: 12px;
+      position: relative;
+    }
+    .gallery-item img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.45s ease;
+    }
+    .gallery-item:hover img { transform: scale(1.06); }
+    .gallery-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 50%);
+      opacity: 0;
+      transition: opacity 0.35s;
+    }
+    .gallery-item:hover .gallery-overlay { opacity: 1; }
+
+    /* Feature card */
+    .feature-card {
+      background: #1a1a1a;
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 16px;
+      transition: border-color 0.3s, transform 0.3s;
+    }
+    .feature-card:hover {
+      border-color: rgba(249,115,22,0.3);
+      transform: translateY(-4px);
+    }
+
+    /* Testimonial card */
+    .testimonial-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 16px;
+      transition: border-color 0.3s, transform 0.3s;
+    }
+    .testimonial-card:hover {
+      border-color: rgba(249,115,22,0.25);
+      transform: translateY(-4px);
+    }
+
+    /* Form */
+    .form-input {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.12);
+      color: #e5e5e5;
+      border-radius: 10px;
+      padding: 14px 16px;
+      width: 100%;
+      font-size: 15px;
+      font-family: 'Inter', sans-serif;
+      transition: border-color 0.25s, box-shadow 0.25s;
+      outline: none;
+    }
+    .form-input:focus {
+      border-color: #f97316;
+      box-shadow: 0 0 0 3px rgba(249,115,22,0.12);
+    }
+    .form-input::placeholder { color: rgba(229,229,229,0.35); }
+    .form-input option { background: #1a1a1a; }
+
+    /* CTA button */
+    .btn-orange {
+      background: #f97316;
+      color: #fff;
+      font-weight: 700;
+      padding: 14px 28px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 15px;
+      letter-spacing: 0.01em;
+    }
+    .btn-orange:hover {
+      background: #ea580c;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(249,115,22,0.35);
+    }
+    .btn-ghost {
+      background: transparent;
+      color: #fff;
+      font-weight: 600;
+      padding: 13px 27px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.25);
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s, transform 0.2s;
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 15px;
+    }
+    .btn-ghost:hover {
+      border-color: rgba(255,255,255,0.55);
+      background: rgba(255,255,255,0.07);
+      transform: translateY(-2px);
+    }
+
+    /* Sticky mobile CTA */
+    #mobile-cta {
+      display: none;
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      z-index: 999;
+      background: rgba(17,17,17,0.97);
+      border-top: 1px solid rgba(255,255,255,0.08);
+      backdrop-filter: blur(12px);
+      padding: 12px 16px;
+    }
+    @media (max-width: 768px) { #mobile-cta { display: flex; gap: 10px; } }
+
+    /* Divider */
+    .section-divider { width: 100%; height: 1px; background: rgba(255,255,255,0.06); }
+
+    /* Trust bar */
+    .trust-item {
+      display: flex; align-items: center; gap: 12px;
+      padding: 16px 24px;
+      border-right: 1px solid rgba(255,255,255,0.06);
+    }
+    .trust-item:last-child { border-right: none; }
+
+    /* About image */
+    .about-img {
+      background-image: url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=900&q=85&auto=format&fit=crop');
+      background-size: cover;
+      background-position: center;
+      border-radius: 16px;
+      min-height: 480px;
+    }
+
+    /* Mobile menu */
+    #mobile-menu { display: none; }
+    #mobile-menu.open { display: block; }
+
+    /* Scroll-triggered counter */
+    .counter { display: inline-block; }
+
+    /* Orange text */
+    .text-orange { color: #f97316; }
+    .bg-orange { background: #f97316; }
+
+    @media (max-width: 640px) {
+      .hero-headline { font-size: 2.2rem !important; line-height: 1.1 !important; }
+      .trust-item { padding: 14px 16px; border-right: none; border-bottom: 1px solid rgba(255,255,255,0.06); }
+      .trust-item:last-child { border-bottom: none; }
+      .about-img { min-height: 280px !important; }
+      .gallery-item { height: 200px !important; }
+    }
+    @media (max-width: 768px) {
+      .about-img { min-height: 320px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════
+     NAVBAR
+═══════════════════════════════════════════════ -->
+<nav id="navbar" class="fixed top-0 left-0 right-0 z-50 bg-transparent">
+  <div class="max-w-7xl mx-auto px-5 flex items-center justify-between h-16">
+    <!-- Logo -->
+    <a href="#" class="flex items-center gap-3">
+      <div class="flex items-center justify-center w-10 h-10 rounded-lg" style="background:#f97316;">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      </div>
+      <div>
+        <div class="font-heading font-800 text-white text-lg leading-tight tracking-wide" style="font-weight:800;font-size:1.1rem;letter-spacing:0.04em;">BIG DOGS</div>
+        <div class="text-xs text-gray-400 leading-none tracking-widest uppercase" style="font-size:0.62rem;letter-spacing:0.12em;">Construction LLC</div>
+      </div>
+    </a>
+
+    <!-- Desktop nav links -->
+    <div class="hidden md:flex items-center gap-6">
+      <a href="#services" class="text-gray-300 hover:text-white text-sm font-medium transition-colors">Services</a>
+      <a href="#about" class="text-gray-300 hover:text-white text-sm font-medium transition-colors">About</a>
+      <a href="#gallery" class="text-gray-300 hover:text-white text-sm font-medium transition-colors">Gallery</a>
+      <a href="#testimonials" class="text-gray-300 hover:text-white text-sm font-medium transition-colors">Reviews</a>
+      <a href="#estimate" class="text-gray-300 hover:text-white text-sm font-medium transition-colors">Contact</a>
+    </div>
+
+    <!-- Desktop CTA -->
+    <div class="hidden md:flex items-center gap-3">
+      <a href="tel:3159210285" class="text-gray-300 hover:text-white text-sm font-medium transition-colors flex items-center gap-2">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13 19.79 19.79 0 0 1 1.61 4.4 2 2 0 0 1 3.59 2.22h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.18 6.18l.92-.92a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 17z"/></svg>
+        (315) 921-0285
+      </a>
+      <a href="#estimate" class="btn-orange" style="padding:10px 20px;font-size:14px;">Get Free Estimate</a>
+    </div>
+
+    <!-- Hamburger -->
+    <button id="hamburger" class="md:hidden text-white p-2" aria-label="Menu">
+      <svg id="ham-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+  </div>
+
+  <!-- Mobile menu -->
+  <div id="mobile-menu" class="md:hidden px-5 pb-5" style="background:rgba(17,17,17,0.98);border-top:1px solid rgba(255,255,255,0.07);">
+    <div class="flex flex-col gap-1 pt-3">
+      <a href="#services" class="mobile-link text-gray-300 hover:text-white py-3 text-sm font-medium border-b border-white/5 transition-colors">Services</a>
+      <a href="#about" class="mobile-link text-gray-300 hover:text-white py-3 text-sm font-medium border-b border-white/5 transition-colors">About</a>
+      <a href="#gallery" class="mobile-link text-gray-300 hover:text-white py-3 text-sm font-medium border-b border-white/5 transition-colors">Gallery</a>
+      <a href="#testimonials" class="mobile-link text-gray-300 hover:text-white py-3 text-sm font-medium border-b border-white/5 transition-colors">Reviews</a>
+      <a href="#estimate" class="mobile-link text-gray-300 hover:text-white py-3 text-sm font-medium transition-colors">Contact</a>
+      <a href="tel:3159210285" class="btn-orange mt-3 justify-center" style="font-size:14px;padding:12px;">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13 19.79 19.79 0 0 1 1.61 4.4 2 2 0 0 1 3.59 2.22h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.18 6.18l.92-.92a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 17z"/></svg>
+        Call (315) 921-0285
+      </a>
+    </div>
+  </div>
+</nav>
+
+
+<!-- ═══════════════════════════════════════════════
+     HERO
+═══════════════════════════════════════════════ -->
+<section class="hero-bg relative min-h-screen flex flex-col justify-center" style="padding-top:64px;">
+  <div class="hero-overlay absolute inset-0"></div>
+
+  <!-- Content -->
+  <div class="relative z-10 max-w-7xl mx-auto px-5 w-full py-20">
+    <div class="max-w-3xl mx-auto md:mx-0 text-center md:text-left">
+      <!-- Eyebrow -->
+      <div class="flex items-center justify-center md:justify-start gap-3 mb-6 reveal">
+        <span class="orange-line"></span>
+        <span class="text-orange text-sm font-semibold tracking-widest uppercase">Big Dogs Construction LLC</span>
+      </div>
+
+      <!-- Headline -->
+      <h1 class="hero-headline font-heading text-white reveal reveal-delay-1"
+          style="font-size:3.8rem;font-weight:900;line-height:1.05;letter-spacing:-0.01em;">
+        Your Trusted Local<br />
+        <span class="text-orange">Construction</span> &amp;<br />
+        Property Service Team
+      </h1>
+
+      <p class="text-gray-300 mt-6 text-lg leading-relaxed max-w-xl reveal reveal-delay-2" style="font-size:1.05rem;">
+        From roofing and remodeling to lawn care and snow removal,
+        Big Dogs Construction LLC handles it all. Licensed, reliable,
+        and ready to get the job done right.
+      </p>
+
+      <!-- CTA buttons -->
+      <div class="flex flex-wrap gap-3 mt-8 reveal reveal-delay-3 justify-center md:justify-start">
+        <a href="#estimate" class="btn-orange">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+          Get Free Estimate
+        </a>
+        <a href="tel:3159210285" class="btn-ghost">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13 19.79 19.79 0 0 1 1.61 4.4 2 2 0 0 1 3.59 2.22h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.18 6.18l.92-.92a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 17z"/></svg>
+          Call Now
+        </a>
+      </div>
+
+      <!-- Stat cards -->
+      <div class="flex flex-wrap gap-3 mt-12 reveal reveal-delay-4 justify-center md:justify-start">
+        <!-- 5 Star -->
+        <div class="stat-card rounded-xl px-5 py-4 flex items-center gap-3">
+          <div class="flex gap-0.5">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="#f97316" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="#f97316" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="#f97316" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="#f97316" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="#f97316" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </div>
+          <div>
+            <div class="text-white font-bold text-sm">5 Star Rated</div>
+            <div class="text-gray-400 text-xs">Local reputation</div>
+          </div>
+        </div>
+        <!-- Residential -->
+        <div class="stat-card rounded-xl px-5 py-4 flex items-center gap-3">
+          <div class="text-orange">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+          </div>
+          <div>
+            <div class="text-white font-bold text-sm">Residential Services</div>
+            <div class="text-gray-400 text-xs">Interior &amp; exterior</div>
+          </div>
+        </div>
+        <!-- Free Estimates -->
+        <div class="stat-card rounded-xl px-5 py-4 flex items-center gap-3">
+          <div class="text-orange">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          </div>
+          <div>
+            <div class="text-white font-bold text-sm">Free Estimates</div>
+            <div class="text-gray-400 text-xs">No obligation</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll indicator -->
+  <div class="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2 opacity-60">
+    <span class="text-gray-400 text-xs tracking-widest uppercase">Scroll</span>
+    <div class="w-px h-10 bg-gradient-to-b from-gray-400 to-transparent"></div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     TRUST BAR
+═══════════════════════════════════════════════ -->
+<section style="background:#161616;border-top:1px solid rgba(255,255,255,0.06);border-bottom:1px solid rgba(255,255,255,0.06);">
+  <div class="max-w-7xl mx-auto px-5">
+    <div class="grid grid-cols-2 md:grid-cols-4 divide-x divide-white/5">
+      <div class="trust-item col-span-1">
+        <div class="text-orange flex-shrink-0">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <div>
+          <div class="text-white font-semibold text-sm">Reliable Service</div>
+          <div class="text-gray-500 text-xs">Show up &amp; deliver</div>
+        </div>
+      </div>
+      <div class="trust-item col-span-1">
+        <div class="text-orange flex-shrink-0">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+        </div>
+        <div>
+          <div class="text-white font-semibold text-sm">Free Estimates</div>
+          <div class="text-gray-500 text-xs">No pressure, no cost</div>
+        </div>
+      </div>
+      <div class="trust-item col-span-1">
+        <div class="text-orange flex-shrink-0">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+        </div>
+        <div>
+          <div class="text-white font-semibold text-sm">Interior &amp; Exterior</div>
+          <div class="text-gray-500 text-xs">Full-service work</div>
+        </div>
+      </div>
+      <div class="trust-item col-span-1">
+        <div class="text-orange flex-shrink-0">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg>
+        </div>
+        <div>
+          <div class="text-white font-semibold text-sm">Year-Round Services</div>
+          <div class="text-gray-500 text-xs">Every season covered</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     SERVICES
+═══════════════════════════════════════════════ -->
+<section id="services" class="py-24" style="background:#111111;">
+  <div class="max-w-7xl mx-auto px-5">
+    <div class="max-w-2xl mb-14 reveal">
+      <span class="orange-line mb-4"></span>
+      <h2 class="font-heading text-white text-4xl font-900 mt-4" style="font-weight:900;font-size:2.6rem;letter-spacing:-0.01em;">What We Do</h2>
+      <p class="text-gray-400 mt-4 text-base leading-relaxed">One call covers it all. From the roof down to the basement and everything in between — we're the only contractor you'll ever need.</p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+
+      <!-- Roofing -->
+      <div class="service-card rounded-2xl p-6 reveal reveal-delay-1">
+        <div class="service-icon mb-5">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#f97316" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+        </div>
+        <h3 class="text-white font-bold text-lg mb-2">Roofing</h3>
+        <p class="text-gray-500 text-sm leading-relaxed">Repairs, replacements, and inspections. We protect your home from the top down with quality roofing solutions.</p>
+      </div>
+
+      <!-- Deck Building -->
+      <div class="service-card rounded-2xl p-6 reveal reveal-delay-2">
+        <div class="service-icon mb-5">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#f97316" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="14" width="20" height="4" rx="1"/><path d="M6 14V8"/><path d="M10 14V8"/><path d="M14 14V8"/><path d="M18 14V8"/></svg>
+        </div>
+        <h3 class="text-white font-bold text-lg mb-2">Deck Building</h3>
+        <p class="text-gray-500 text-sm leading-relaxed">Custom-built decks that extend your living space and add real value to your property. Built to last.</p>
+      </div>
+
+      <!-- Basement Remodeling -->
+      <div class="service-card rounded-2xl p-6 reveal reveal-delay-3">
+        <div class="service-icon mb-5">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#f97316" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M3 15h18"/><path d="M9 3v18"/><path d="M15 3v18"/></svg>
+        </div>
+        <h3 class="text-white font-bold text-lg mb-2">Basement Remodeling</h3>
+        <p class="text-gray-500 text-sm leading-relaxed">Turn your unfinished basement into a functional, beautiful living space. We handle it from start to finish.</p>
+      </div>
+
+      <!-- Lawn Care -->
+      <div class="service-card rounded-2xl p-6 reveal reveal-delay-4">
+        <div class="service-icon mb-5">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#f97316" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22V12"/><path d="M12 12C12 12 7 10 4 6c5 0 8 4 8 6z"/><path d="M12 12c0 0 5-2 8-6-5 0-8 4-8 6z"/></svg>
+        </div>
+        <h3 class="text-white font-bold text-lg mb-2">Lawn Care</h3>
+        <p class="text-gray-500 text-sm leading-relaxed">Mowing, trimming, cleanup, and seasonal yard maintenance. We keep your property looking its best year-round.</p>
+      </div>
+
+      <!-- Snow Removal -->
+      <div class="service-card rounded-2xl p-6 reveal reveal-delay-1">
+        <div class="service-icon mb-5">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#f97316" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="2" x2="12" y2="22"/><path d="m20 10-8-8-8 8"/><path d="m20 14-8 8-8-8"/></svg>
+        </div>
+        <h3 class="text-white font-bold text-lg mb-2">Snow Removal</h3>
+        <p class="text-gray-500 text-sm leading-relaxed">Reliable snow plowing and removal when winter hits. We keep your driveways and walkways safe and clear.</p>
+      </div>
+
+      <!-- General Repairs -->
+      <div class="service-card rounded-2xl p-6 reveal reveal-delay-2">
+        <div class="service-icon mb-5">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#f97316" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+        </div>
+        <h3 class="text-white font-bold text-lg mb-2">General Repairs</h3>
+        <p class="text-gray-500 text-sm leading-relaxed">No job too small. From small fixes to larger home repairs, we tackle whatever your property needs.</p>
+      </div>
+
+      <!-- Property Maintenance -->
+      <div class="service-card rounded-2xl p-6 reveal reveal-delay-3">
+        <div class="service-icon mb-5">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#f97316" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <h3 class="text-white font-bold text-lg mb-2">Property Maintenance</h3>
+        <p class="text-gray-500 text-sm leading-relaxed">Ongoing property upkeep services to protect your investment and keep everything in top condition.</p>
+      </div>
+
+      <!-- Renovations -->
+      <div class="service-card rounded-2xl p-6 reveal reveal-delay-4">
+        <div class="service-icon mb-5">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#f97316" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+        </div>
+        <h3 class="text-white font-bold text-lg mb-2">Renovation Services</h3>
+        <p class="text-gray-500 text-sm leading-relaxed">Interior and exterior renovations that modernize your space and boost curb appeal and home value.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     ABOUT
+═══════════════════════════════════════════════ -->
+<section id="about" class="py-24" style="background:#161616;">
+  <div class="max-w-7xl mx-auto px-5">
+    <div class="grid lg:grid-cols-2 gap-16 items-center">
+
+      <!-- Image -->
+      <div class="reveal order-2 lg:order-1 relative">
+        <div class="about-img"></div>
+        <!-- Floating badge -->
+        <div class="absolute -bottom-5 -right-5 md:right-8 stat-card rounded-2xl p-5 flex items-center gap-4" style="background:rgba(17,17,17,0.95);">
+          <div class="text-3xl font-heading font-900 text-orange" style="font-weight:900;font-size:2.2rem;color:#f97316;">5★</div>
+          <div>
+            <div class="text-white font-bold text-sm">Local 5-Star Rated</div>
+            <div class="text-gray-400 text-xs">Trusted by homeowners</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Text -->
+      <div class="order-1 lg:order-2 reveal reveal-delay-2">
+        <span class="orange-line mb-4"></span>
+        <h2 class="font-heading text-white mt-4 mb-6" style="font-weight:900;font-size:2.6rem;line-height:1.05;letter-spacing:-0.01em;">
+          From the roof to the<br />
+          basement, <span class="text-orange">we do it all.</span>
+        </h2>
+        <p class="text-gray-400 text-base leading-relaxed mb-5">
+          Big Dogs Construction LLC is a full-service local contractor serving residential property owners throughout the area. We built this company on honest work, showing up when we say we will, and doing the job right the first time.
+        </p>
+        <p class="text-gray-400 text-base leading-relaxed mb-8">
+          Whether you need your roof repaired after a rough winter, a deck built for summer entertaining, a basement finished for your family, or your lawn kept up all season long — we're the crew that gets it done. One call, one contractor, every season.
+        </p>
+
+        <div class="grid grid-cols-2 gap-4 mb-8">
+          <div class="flex items-start gap-3">
+            <div class="mt-1 text-orange flex-shrink-0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div>
+            <span class="text-gray-300 text-sm">Honest &amp; Transparent Pricing</span>
+          </div>
+          <div class="flex items-start gap-3">
+            <div class="mt-1 text-orange flex-shrink-0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div>
+            <span class="text-gray-300 text-sm">Year-Round Availability</span>
+          </div>
+          <div class="flex items-start gap-3">
+            <div class="mt-1 text-orange flex-shrink-0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div>
+            <span class="text-gray-300 text-sm">Residential Specialist</span>
+          </div>
+          <div class="flex items-start gap-3">
+            <div class="mt-1 text-orange flex-shrink-0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div>
+            <span class="text-gray-300 text-sm">Reliable &amp; Punctual</span>
+          </div>
+          <div class="flex items-start gap-3">
+            <div class="mt-1 text-orange flex-shrink-0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div>
+            <span class="text-gray-300 text-sm">Interior &amp; Exterior Expertise</span>
+          </div>
+          <div class="flex items-start gap-3">
+            <div class="mt-1 text-orange flex-shrink-0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div>
+            <span class="text-gray-300 text-sm">Free Estimates Always</span>
+          </div>
+        </div>
+
+        <a href="tel:3159210285" class="btn-orange">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13 19.79 19.79 0 0 1 1.61 4.4 2 2 0 0 1 3.59 2.22h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.18 6.18l.92-.92a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 17z"/></svg>
+          Call (315) 921-0285
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     WHY CHOOSE US
+═══════════════════════════════════════════════ -->
+<section class="py-24" style="background:#111111;">
+  <div class="max-w-7xl mx-auto px-5">
+    <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+      <span class="orange-line mx-auto mb-4"></span>
+      <h2 class="font-heading text-white mt-4" style="font-weight:900;font-size:2.6rem;letter-spacing:-0.01em;">Why Homeowners Choose<br/><span class="text-orange">Big Dogs</span></h2>
+      <p class="text-gray-400 mt-4 text-base leading-relaxed">We don't just do the work — we stand behind it. Here's what sets us apart from every other contractor in the area.</p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+
+      <div class="feature-card p-7 reveal reveal-delay-1">
+        <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-5" style="background:rgba(249,115,22,0.12);">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f97316" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        </div>
+        <h3 class="text-white font-bold text-base mb-2">Free Estimates</h3>
+        <p class="text-gray-500 text-sm leading-relaxed">Get a clear, honest quote before any work begins. No surprises, no hidden fees — just straight talk.</p>
+      </div>
+
+      <div class="feature-card p-7 reveal reveal-delay-2">
+        <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-5" style="background:rgba(249,115,22,0.12);">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f97316" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <h3 class="text-white font-bold text-base mb-2">Reliable Scheduling</h3>
+        <p class="text-gray-500 text-sm leading-relaxed">We show up when we say we will. Your time matters, and we treat every appointment with respect.</p>
+      </div>
+
+      <div class="feature-card p-7 reveal reveal-delay-3">
+        <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-5" style="background:rgba(249,115,22,0.12);">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f97316" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+        </div>
+        <h3 class="text-white font-bold text-base mb-2">Interior &amp; Exterior Expertise</h3>
+        <p class="text-gray-500 text-sm leading-relaxed">From basement remodels to roofing and deck builds, we handle every layer of your home with skill.</p>
+      </div>
+
+      <div class="feature-card p-7 reveal reveal-delay-1">
+        <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-5" style="background:rgba(249,115,22,0.12);">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f97316" stroke-width="2"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg>
+        </div>
+        <h3 class="text-white font-bold text-base mb-2">Property Maintenance</h3>
+        <p class="text-gray-500 text-sm leading-relaxed">We offer ongoing maintenance services so your property stays in great shape through every season.</p>
+      </div>
+
+      <div class="feature-card p-7 reveal reveal-delay-2">
+        <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-5" style="background:rgba(249,115,22,0.12);">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f97316" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <h3 class="text-white font-bold text-base mb-2">Professional Workmanship</h3>
+        <p class="text-gray-500 text-sm leading-relaxed">Every job is done with care and precision. We don't cut corners — your satisfaction is what we're working toward.</p>
+      </div>
+
+      <div class="feature-card p-7 reveal reveal-delay-3">
+        <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-5" style="background:rgba(249,115,22,0.12);">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f97316" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+        </div>
+        <h3 class="text-white font-bold text-base mb-2">Residential Contractor</h3>
+        <p class="text-gray-500 text-sm leading-relaxed">We specialize in residential projects, meaning we understand homeowners' needs and take care of your property like it's our own.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     GALLERY
+═══════════════════════════════════════════════ -->
+<section id="gallery" class="py-24" style="background:#161616;">
+  <div class="max-w-7xl mx-auto px-5">
+    <div class="max-w-2xl mb-14 reveal">
+      <span class="orange-line mb-4"></span>
+      <h2 class="font-heading text-white mt-4" style="font-weight:900;font-size:2.6rem;letter-spacing:-0.01em;">Our Work</h2>
+      <p class="text-gray-400 mt-4 text-base leading-relaxed">A look at some of the projects we're proud of — from decks and roofs to renovations and seasonal services.</p>
+    </div>
+
+    <!-- Gallery grid -->
+    <div class="grid grid-cols-2 md:grid-cols-3 gap-4 reveal">
+
+      <div class="gallery-item" style="height:280px;">
+        <img src="https://images.unsplash.com/photo-1597814381604-d36a6cce79ae?w=700&q=80&auto=format&fit=crop" alt="Deck construction" loading="lazy"/>
+        <div class="gallery-overlay flex items-end p-4">
+          <span class="text-white font-semibold text-sm">Deck Building</span>
+        </div>
+      </div>
+
+      <div class="gallery-item md:col-span-1" style="height:280px;">
+        <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=700&q=80&auto=format&fit=crop" alt="Roofing project" loading="lazy"/>
+        <div class="gallery-overlay flex items-end p-4">
+          <span class="text-white font-semibold text-sm">Roofing</span>
+        </div>
+      </div>
+
+      <div class="gallery-item" style="height:280px;">
+        <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=700&q=80&auto=format&fit=crop" alt="Interior renovation" loading="lazy"/>
+        <div class="gallery-overlay flex items-end p-4">
+          <span class="text-white font-semibold text-sm">Interior Renovation</span>
+        </div>
+      </div>
+
+      <div class="gallery-item md:col-span-2" style="height:260px;">
+        <img src="https://images.unsplash.com/photo-1558904541-efa843a96f01?w=900&q=80&auto=format&fit=crop" alt="Lawn care" loading="lazy"/>
+        <div class="gallery-overlay flex items-end p-4">
+          <span class="text-white font-semibold text-sm">Lawn Care &amp; Landscaping</span>
+        </div>
+      </div>
+
+      <div class="gallery-item" style="height:260px;">
+        <img src="https://images.unsplash.com/photo-1610828248099-a0d32baf02fc?w=700&q=80&auto=format&fit=crop" alt="Snow removal" loading="lazy"/>
+        <div class="gallery-overlay flex items-end p-4">
+          <span class="text-white font-semibold text-sm">Snow Removal</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     TESTIMONIALS
+═══════════════════════════════════════════════ -->
+<section id="testimonials" class="py-24" style="background:#0e0e0e;">
+  <div class="max-w-7xl mx-auto px-5">
+
+    <div class="text-center max-w-xl mx-auto mb-14 reveal">
+      <span class="orange-line mx-auto mb-4"></span>
+      <h2 class="font-heading text-white mt-4" style="font-weight:900;font-size:2.6rem;letter-spacing:-0.01em;">What Customers Say</h2>
+      <div class="flex items-center justify-center gap-1 mt-4">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="#f97316" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="#f97316" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="#f97316" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="#f97316" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="#f97316" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <span class="text-gray-400 text-sm ml-2">5.0 average rating</span>
+      </div>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+
+      <div class="testimonial-card p-7 reveal reveal-delay-1">
+        <div class="flex gap-0.5 mb-4">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="#f97316" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="#f97316" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="#f97316" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="#f97316" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="#f97316" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <p class="text-gray-300 text-sm leading-relaxed mb-6">"Big Dogs built us a beautiful deck this past spring. They came out to give an estimate within two days and started the job the following week. The crew was professional, cleaned everything up, and the deck looks incredible. I've already referred them to my brother."</p>
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full flex items-center justify-center font-bold text-sm" style="background:rgba(249,115,22,0.15);color:#f97316;">DM</div>
+          <div>
+            <div class="text-white font-semibold text-sm">Dan M.</div>
+            <div class="text-gray-500 text-xs">Homeowner — Deck Build</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card p-7 reveal reveal-delay-2">
+        <div class="flex gap-0.5 mb-4">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="#f97316" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="#f97316" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="#f97316" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="#f97316" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="#f97316" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <p class="text-gray-300 text-sm leading-relaxed mb-6">"I called after a bad storm damaged part of my roof. They came out the same week, gave me a fair estimate, and had the repair done quickly. No upselling, no nonsense. Just got the job done right. I'll be using them again for my gutters this fall."</p>
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full flex items-center justify-center font-bold text-sm" style="background:rgba(249,115,22,0.15);color:#f97316;">KT</div>
+          <div>
+            <div class="text-white font-semibold text-sm">Karen T.</div>
+            <div class="text-gray-500 text-xs">Homeowner — Roof Repair</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card p-7 reveal reveal-delay-3">
+        <div class="flex gap-0.5 mb-4">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="#f97316" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="#f97316" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="#f97316" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="#f97316" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="#f97316" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <p class="text-gray-300 text-sm leading-relaxed mb-6">"We had Big Dogs handle our snow removal all last winter and they were always on top of it. Never had to worry about our driveway being blocked. They also did our lawn care in the summer. Having one reliable company handle both has made life so much easier."</p>
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full flex items-center justify-center font-bold text-sm" style="background:rgba(249,115,22,0.15);color:#f97316;">RB</div>
+          <div>
+            <div class="text-white font-semibold text-sm">Rich B.</div>
+            <div class="text-gray-500 text-xs">Homeowner — Snow &amp; Lawn</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card p-7 reveal reveal-delay-1">
+        <div class="flex gap-0.5 mb-4">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="#f97316" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="#f97316" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="#f97316" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="#f97316" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="#f97316" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <p class="text-gray-300 text-sm leading-relaxed mb-6">"Hired them to finish our basement and couldn't be happier. The space went from unfinished storage to a full living area. They were respectful of our home throughout the whole process and the finished product exceeded what we expected. 100% recommend."</p>
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full flex items-center justify-center font-bold text-sm" style="background:rgba(249,115,22,0.15);color:#f97316;">SL</div>
+          <div>
+            <div class="text-white font-semibold text-sm">Sandra L.</div>
+            <div class="text-gray-500 text-xs">Homeowner — Basement Remodel</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card p-7 reveal reveal-delay-2">
+        <div class="flex gap-0.5 mb-4">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="#f97316" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="#f97316" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="#f97316" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="#f97316" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="#f97316" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <p class="text-gray-300 text-sm leading-relaxed mb-6">"They handled a bunch of smaller repairs around our house that had been piling up — some trim work, a fence section, and a few other things. Got it all done in one visit and charged a fair price. It's rare to find a contractor that does small jobs and does them well. These guys do."</p>
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full flex items-center justify-center font-bold text-sm" style="background:rgba(249,115,22,0.15);color:#f97316;">JP</div>
+          <div>
+            <div class="text-white font-semibold text-sm">James P.</div>
+            <div class="text-gray-500 text-xs">Homeowner — General Repairs</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card p-7 reveal reveal-delay-3">
+        <div class="flex gap-0.5 mb-4">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="#f97316" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="#f97316" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="#f97316" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="#f97316" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="#f97316" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <p class="text-gray-300 text-sm leading-relaxed mb-6">"I've used several contractors over the years and Big Dogs has been the most straightforward. They answered the phone, showed up on time, did exactly what they quoted, and left the property clean. Refreshingly simple and professional. Already booked them for more work next season."</p>
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full flex items-center justify-center font-bold text-sm" style="background:rgba(249,115,22,0.15);color:#f97316;">MR</div>
+          <div>
+            <div class="text-white font-semibold text-sm">Michelle R.</div>
+            <div class="text-gray-500 text-xs">Homeowner — Multiple Projects</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     ESTIMATE FORM
+═══════════════════════════════════════════════ -->
+<section id="estimate" class="py-24" style="background:#111111;">
+  <div class="max-w-7xl mx-auto px-5">
+    <div class="grid lg:grid-cols-2 gap-16 items-start">
+
+      <!-- Left text -->
+      <div class="reveal">
+        <span class="orange-line mb-4"></span>
+        <h2 class="font-heading text-white mt-4 mb-5" style="font-weight:900;font-size:2.6rem;line-height:1.05;letter-spacing:-0.01em;">
+          Get Your<br/><span class="text-orange">Free Estimate</span>
+        </h2>
+        <p class="text-gray-400 text-base leading-relaxed mb-8">
+          Tell us about your project and we'll get back to you quickly. Free estimates, no commitment, no pressure. Or call us directly and we'll talk it through.
+        </p>
+
+        <a href="tel:3159210285" class="flex items-center gap-4 mb-6 group">
+          <div class="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0" style="background:rgba(249,115,22,0.12);">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f97316" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13 19.79 19.79 0 0 1 1.61 4.4 2 2 0 0 1 3.59 2.22h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.18 6.18l.92-.92a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 17z"/></svg>
+          </div>
+          <div>
+            <div class="text-gray-500 text-xs uppercase tracking-wider mb-0.5">Call us directly</div>
+            <div class="text-white font-bold text-xl group-hover:text-orange transition-colors">(315) 921-0285</div>
+          </div>
+        </a>
+
+        <div class="p-5 rounded-2xl" style="background:rgba(249,115,22,0.07);border:1px solid rgba(249,115,22,0.15);">
+          <p class="text-orange font-semibold text-sm">Free estimates available. Call today.</p>
+          <p class="text-gray-400 text-sm mt-1">We respond quickly and get to work fast.</p>
+        </div>
+      </div>
+
+      <!-- Form -->
+      <div class="reveal reveal-delay-2">
+        <div class="rounded-2xl p-8" style="background:#1a1a1a;border:1px solid rgba(255,255,255,0.08);">
+          <form id="estimate-form" onsubmit="handleFormSubmit(event)">
+            <div class="grid sm:grid-cols-2 gap-4 mb-4">
+              <div>
+                <label class="block text-gray-400 text-xs font-medium mb-2 uppercase tracking-wider">Your Name</label>
+                <input type="text" class="form-input" placeholder="John Smith" required />
+              </div>
+              <div>
+                <label class="block text-gray-400 text-xs font-medium mb-2 uppercase tracking-wider">Phone</label>
+                <input type="tel" class="form-input" placeholder="(315) 000-0000" required />
+              </div>
+            </div>
+
+            <div class="mb-4">
+              <label class="block text-gray-400 text-xs font-medium mb-2 uppercase tracking-wider">Email Address</label>
+              <input type="email" class="form-input" placeholder="you@example.com" />
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-4 mb-4">
+              <div>
+                <label class="block text-gray-400 text-xs font-medium mb-2 uppercase tracking-wider">Service Needed</label>
+                <select class="form-input">
+                  <option value="">Select a service...</option>
+                  <option>Roofing</option>
+                  <option>Deck Building</option>
+                  <option>Basement Remodeling</option>
+                  <option>Lawn Care</option>
+                  <option>Snow Removal</option>
+                  <option>General Repairs</option>
+                  <option>Property Maintenance</option>
+                  <option>Renovation Services</option>
+                  <option>Other / Multiple</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-gray-400 text-xs font-medium mb-2 uppercase tracking-wider">Property Type</label>
+                <select class="form-input">
+                  <option value="">Select type...</option>
+                  <option>Single Family Home</option>
+                  <option>Townhouse</option>
+                  <option>Condo</option>
+                  <option>Multi-Family</option>
+                  <option>Other</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="mb-6">
+              <label class="block text-gray-400 text-xs font-medium mb-2 uppercase tracking-wider">Project Details</label>
+              <textarea class="form-input" rows="4" placeholder="Briefly describe what you need done, the size of the project, or any relevant details..." style="resize:vertical;"></textarea>
+            </div>
+
+            <button type="submit" class="btn-orange w-full justify-center text-base" style="padding:15px;">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+              Send My Estimate Request
+            </button>
+          </form>
+
+          <!-- Success message (hidden by default) -->
+          <div id="form-success" class="hidden text-center py-8">
+            <div class="w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4" style="background:rgba(249,115,22,0.15);">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#f97316" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <h3 class="text-white font-bold text-lg mb-2">Request Sent!</h3>
+            <p class="text-gray-400 text-sm">We'll be in touch shortly. You can also call us directly at <a href="tel:3159210285" class="text-orange font-medium">(315) 921-0285</a>.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     FINAL CTA BANNER
+═══════════════════════════════════════════════ -->
+<section class="py-20" style="background:linear-gradient(135deg,#1a1a1a 0%,#0f0f0f 100%);border-top:1px solid rgba(255,255,255,0.06);">
+  <div class="max-w-4xl mx-auto px-5 text-center reveal">
+    <span class="orange-line mx-auto mb-6"></span>
+    <h2 class="font-heading text-white mt-4 mb-5" style="font-weight:900;font-size:2.8rem;line-height:1.05;letter-spacing:-0.01em;">
+      Need reliable construction<br />or property services?
+    </h2>
+    <p class="text-gray-400 text-base mb-10 max-w-xl mx-auto">Whether it's a major renovation or seasonal maintenance — Big Dogs Construction LLC is ready. Get your free estimate today.</p>
+    <div class="flex flex-wrap justify-center gap-4">
+      <a href="#estimate" class="btn-orange" style="font-size:16px;padding:16px 32px;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+        Get Free Estimate
+      </a>
+      <a href="tel:3159210285" class="btn-ghost" style="font-size:16px;padding:15px 31px;">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13 19.79 19.79 0 0 1 1.61 4.4 2 2 0 0 1 3.59 2.22h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.18 6.18l.92-.92a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 17z"/></svg>
+        Call (315) 921-0285
+      </a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     FOOTER
+═══════════════════════════════════════════════ -->
+<footer style="background:#0a0a0a;border-top:1px solid rgba(255,255,255,0.06);">
+  <div class="max-w-7xl mx-auto px-5 py-16">
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+
+      <!-- Brand -->
+      <div class="lg:col-span-2">
+        <div class="flex items-center gap-3 mb-5">
+          <div class="w-10 h-10 rounded-lg flex items-center justify-center" style="background:#f97316;">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          </div>
+          <div>
+            <div class="font-heading text-white font-800" style="font-weight:800;font-size:1.05rem;letter-spacing:0.04em;">BIG DOGS CONSTRUCTION LLC</div>
+            <div class="text-gray-500 text-xs tracking-widest uppercase" style="font-size:0.6rem;">Local Contractor & Property Services</div>
+          </div>
+        </div>
+        <p class="text-gray-500 text-sm leading-relaxed max-w-sm mb-5">
+          From your roof to the basement and anything in between. Lawn care, snow removal, building decks, and more. We do it all.
+        </p>
+        <a href="tel:3159210285" class="text-orange font-bold text-lg hover:text-orange-400 transition-colors">(315) 921-0285</a>
+        <!-- Social placeholders -->
+        <div class="flex gap-3 mt-5">
+          <a href="#" aria-label="Facebook" class="w-9 h-9 rounded-lg flex items-center justify-center transition-colors" style="background:rgba(255,255,255,0.06);color:#9ca3af;" onmouseover="this.style.background='rgba(249,115,22,0.15)';this.style.color='#f97316'" onmouseout="this.style.background='rgba(255,255,255,0.06)';this.style.color='#9ca3af'">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+          </a>
+          <a href="#" aria-label="Instagram" class="w-9 h-9 rounded-lg flex items-center justify-center transition-colors" style="background:rgba(255,255,255,0.06);color:#9ca3af;" onmouseover="this.style.background='rgba(249,115,22,0.15)';this.style.color='#f97316'" onmouseout="this.style.background='rgba(255,255,255,0.06)';this.style.color='#9ca3af'">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Services -->
+      <div>
+        <h4 class="text-white font-semibold text-sm mb-5 uppercase tracking-wider">Services</h4>
+        <ul class="space-y-2.5">
+          <li><a href="#services" class="text-gray-500 hover:text-orange text-sm transition-colors">Roofing</a></li>
+          <li><a href="#services" class="text-gray-500 hover:text-orange text-sm transition-colors">Deck Building</a></li>
+          <li><a href="#services" class="text-gray-500 hover:text-orange text-sm transition-colors">Basement Remodeling</a></li>
+          <li><a href="#services" class="text-gray-500 hover:text-orange text-sm transition-colors">Lawn Care</a></li>
+          <li><a href="#services" class="text-gray-500 hover:text-orange text-sm transition-colors">Snow Removal</a></li>
+          <li><a href="#services" class="text-gray-500 hover:text-orange text-sm transition-colors">Property Maintenance</a></li>
+          <li><a href="#services" class="text-gray-500 hover:text-orange text-sm transition-colors">General Repairs</a></li>
+        </ul>
+      </div>
+
+      <!-- Navigation -->
+      <div>
+        <h4 class="text-white font-semibold text-sm mb-5 uppercase tracking-wider">Company</h4>
+        <ul class="space-y-2.5">
+          <li><a href="#about" class="text-gray-500 hover:text-orange text-sm transition-colors">About Us</a></li>
+          <li><a href="#gallery" class="text-gray-500 hover:text-orange text-sm transition-colors">Our Work</a></li>
+          <li><a href="#testimonials" class="text-gray-500 hover:text-orange text-sm transition-colors">Reviews</a></li>
+          <li><a href="#estimate" class="text-gray-500 hover:text-orange text-sm transition-colors">Get Estimate</a></li>
+          <li><a href="tel:3159210285" class="text-gray-500 hover:text-orange text-sm transition-colors">(315) 921-0285</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="section-divider mb-6"></div>
+    <div class="flex flex-col sm:flex-row items-center justify-between gap-3">
+      <p class="text-gray-600 text-sm">&copy; 2025 Big Dogs Construction LLC. All rights reserved.</p>
+      <p class="text-gray-700 text-xs">Built for local homeowners &mdash; Free estimates always available.</p>
+    </div>
+  </div>
+</footer>
+
+
+<!-- ═══════════════════════════════════════════════
+     STICKY MOBILE CTA
+═══════════════════════════════════════════════ -->
+<div id="mobile-cta" class="pb-safe" style="padding-bottom:max(12px, env(safe-area-inset-bottom));">
+  <a href="tel:3159210285" class="btn-orange flex-1 justify-center" style="font-size:14px;padding:13px 12px;">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13 19.79 19.79 0 0 1 1.61 4.4 2 2 0 0 1 3.59 2.22h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.18 6.18l.92-.92a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 17z"/></svg>
+    Call Now
+  </a>
+  <a href="#estimate" class="btn-ghost flex-1 justify-center" style="font-size:14px;padding:12px;">
+    Free Estimate
+  </a>
+</div>
+
+<!-- Bottom padding for sticky CTA on mobile -->
+<div class="md:hidden" style="height:70px;"></div>
+
+
+<!-- ═══════════════════════════════════════════════
+     JAVASCRIPT
+═══════════════════════════════════════════════ -->
+<script>
+  // Navbar scroll effect
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 40);
+  }, { passive: true });
+
+  // Hamburger menu
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobile-menu');
+  hamburger.addEventListener('click', () => {
+    mobileMenu.classList.toggle('open');
+  });
+  document.querySelectorAll('.mobile-link').forEach(link => {
+    link.addEventListener('click', () => mobileMenu.classList.remove('open'));
+  });
+
+  // Scroll reveal
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+  // Form submit handler
+  function handleFormSubmit(e) {
+    e.preventDefault();
+    const form = document.getElementById('estimate-form');
+    const success = document.getElementById('form-success');
+    form.style.display = 'none';
+    success.classList.remove('hidden');
+  }
+
+  // Smooth anchor scrolling with offset for sticky nav
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      const target = document.querySelector(this.getAttribute('href'));
+      if (!target) return;
+      e.preventDefault();
+      const offset = 72;
+      const top = target.getBoundingClientRect().top + window.scrollY - offset;
+      window.scrollTo({ top, behavior: 'smooth' });
+    });
+  });
+</script>
+
+</body>
+</html>
